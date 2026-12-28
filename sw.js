@@ -1,4 +1,4 @@
-const C='better-me-2',CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','books/world.json','books/candle.json','books/nation.json','books/think.json','books/tagore.json','books/tea.json','books/holmes.json'];
+const C='better-me-4',CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','books/world.json','books/candle.json','books/nation.json','books/think.json','books/tagore.json','books/tea.json','books/holmes.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('better-me')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
